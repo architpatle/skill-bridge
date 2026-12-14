@@ -14,9 +14,6 @@ const ProfileStage = () => {
       {/* Eyebrow  */}
       <Eyebrow eyebrowSub="Stage 1" eyebrowMain="Share Your Profile" />
 
-      {/* main heading */}
-      {/* <h2 className={`${styles.headingExtra}  heading`} >Enter the following details.</h2> */}
-
       <div className={`${styles.stageWrapper} `}>
 
         <div className={`${styles.formWrapper} `}>
@@ -73,7 +70,7 @@ const ProfileStage = () => {
 
         </div>
 
-      </div>
+      </div>  
 
     </div>
 

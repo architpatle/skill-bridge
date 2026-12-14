@@ -1,0 +1,17 @@
+.sectionWrapper {
+    background-color: var(--surface-secondary);
+    box-shadow: var(--shadow-sm);
+
+    padding: var(--space-6) var(--space-6);
+
+    border: var(--border-width-thin) solid var(--color-primary-200);
+    border-radius: var(--radius-md);
+}
+
+.sectionWrapper h2 {
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-md);
+
+    margin-bottom: var(--space-4);
+    display: inline-block;
+}
