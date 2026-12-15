@@ -2,23 +2,24 @@ import React from 'react'
 
 import styles from './ReadinessScore.module.css';
 import SkillMatchCard from './SkillMatchCard/SkillMatchCard';
+import DonutChart from '../../../charts/DonutChart/DonutChart';
 
 const skillMatch = [
     {
-        id:'1',
-        value:'12',
+        id: '1',
+        value: '12',
         cardHeading: 'Matched',
         color: 'success'
     },
     {
-        id:'2',
-        value:'4',
+        id: '2',
+        value: '4',
         cardHeading: 'Needs Improvement',
         color: 'warning'
     },
     {
-        id:'3',
-        value:'3',
+        id: '3',
+        value: '3',
         cardHeading: 'Missing',
         color: 'error'
     }
@@ -34,9 +35,11 @@ const ReadinessScore = () => {
 
                 {/* Circular Progress Bar */}
                 <div className={`${styles.progressBar} `}>
-
-                    Circular Progress Bar with num in center
-                    <p>Overall match "Good/Perfect/Poor"</p>
+                    <div className={`${styles.donutChartWrapper} `}>
+                        <DonutChart />
+                        
+                    </div>
+                    <p>Excellent Match</p>
 
                 </div>
 
@@ -45,16 +48,16 @@ const ReadinessScore = () => {
 
                     <div className={`${styles.profile}`}>
 
-                        <span>Person Name</span>
-                        <p>Job Role/ Job Profile</p>
+                        <span>Archit Patle</span>
+                        <p>Software Developer</p>
 
                     </div>
 
                     <div className={`${styles.skillMatch}`}>
-                        
-                        {skillMatch.map((skills)=> (
-                        <SkillMatchCard key={skills.id} color={skills.color} value={skills.value} cardHeading={skills.cardHeading} />
-                            
+
+                        {skillMatch.map((skills) => (
+                            <SkillMatchCard key={skills.id} color={skills.color} value={skills.value} cardHeading={skills.cardHeading} />
+
                         ))}
                     </div>
 
