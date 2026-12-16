@@ -15,3 +15,101 @@
     margin-bottom: var(--space-4);
     display: inline-block;
 }
+
+.skillGapCardsWrapper {
+    /* background-color: aquamarine; */
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-6);
+}
+
+.skillGapCard {
+    background-color: var(--surface-tertiary);
+    box-shadow: var(--shadow-sm);
+
+    padding: var(--space-4);
+
+    border: var(--border-width-thin) solid var(--color-primary-200);
+    border-radius: var(--radius-md);
+}
+
+.skillGapCard .topArea {
+    /* background-color: aqua; */
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    margin-bottom: var(--space-6);
+}
+
+.skillGapCard .topArea span {
+    font-size: var(--font-size-md);
+}
+
+.skillGapCard .topArea .iconWrap {
+    background-color: var(--surface-primary);
+    padding: var(--space-2);
+    border: var(--border-width-thin) solid var(--color-primary-200);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+}
+
+.skillGapCard .topArea .iconWrap .icon {
+    font-size: var(--font-size-xl);
+}
+
+.matchedZone .topArea .iconWrap .icon {
+    color: var(--color-success);
+}
+
+.needsImprovementZone .topArea .iconWrap .icon {
+    color: var(--color-warning);
+}
+
+.missingZone .topArea .iconWrap .icon {
+    color: var(--color-error);
+}
+
+.skillGapCard .bottomArea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.skillGapCard .bottomArea li {
+
+    padding: var(--space-1-5) var(--space-2-5);
+    border-radius: var(--radius-full);
+}
+
+.matchedZone .bottomArea li {
+    border: 1px solid var(--border-success);
+    background-color: var(--color-success-light);
+}
+
+.needsImprovementZone .bottomArea li {
+    border: 1px solid var(--border-warning);
+    background-color: var(--color-warning-light);
+}
+
+.missingZone .bottomArea li {
+    border: 1px solid var(--border-error);
+    background-color: var(--color-error-light);
+}
+
+@media (max-width: 700px) {
+.skillGapCardsWrapper {
+ grid-template-columns: none;   
+}
+}
+
+@media (max-width: 480px) {
+    .sectionWrapper{
+        padding: var(--space-4);
+    }
+
+    .skillGapCardsWrapper{
+        gap: var(--space-4);
+    }
+}
