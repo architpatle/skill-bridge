@@ -1,11 +1,3 @@
-.analysis {
-    /* background-color: aquamarine; */
-}
-
-.contentWrapper {
-    /* background-color: aliceblue; */
-}
-
 .headingWrapper {
     /* background-color: rgb(213, 154, 112); */
     margin-bottom: var(--space-12);
@@ -15,10 +7,6 @@
 
 .headingExtra {
     margin-top: var(--space-4);
-}
-
-.stagesAreaWrapper {
-    /* background-color: pink; */
 }
 
 .tabsWrapper {
@@ -41,14 +29,11 @@
     cursor: pointer;
     transition: all .1s ease;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
-
 }
 
 .tabActive {
-    /* background-color: rgb(169, 241, 97); */
     background: var(--gradient-ai);
     color: var(--color-white);
-
 }
 
 .tabs h4 {

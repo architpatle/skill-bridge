@@ -5,6 +5,7 @@ import styles from './ResultsStage.module.css'
 import Eyebrow from '../../ui/Eyebrow/Eyebrow.jsx'
 import ReadinessScore from './ReadinessScore/ReadinessScore.jsx'
 import SkillGapAnalysis from './SkillGapAnalysis/SkillGapAnalysis.jsx'
+import Button from '../../ui/Button/Button.jsx'
 
 const ResultsStage = () => {
   return (
@@ -15,7 +16,13 @@ const ResultsStage = () => {
       <div className={`${styles.sectionsWrapper} `}>
         <ReadinessScore />
         <SkillGapAnalysis />
+
+        <div className={`${styles.roadMapBtnWrapper} `}>
+          <Button value="Generate Roadmap" variant="primary" />
+        </div>
+
       </div>
+
     </div>
 
 
