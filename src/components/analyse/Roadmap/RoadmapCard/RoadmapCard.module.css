@@ -1,6 +1,54 @@
-.roadmapCard {
+.roadmapCard{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* background-color: aqua; */
+    gap: var(--space-4);
+
+    flex: 0 0 260px;
+
+}
+
+.roadmapCard .hangerOuter{
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-primary-700);
+
+    background-color: aliceblue;
+
+    padding: var(--space-1);
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+
+}
+
+.roadmapCard .hangerOuter .hangerInner{
+    height: var(--space-3);
+    width: var(--space-3);
+
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary-400);
+}
+
+.roadmapCard .hangerOuter .hangerLine{
+    height: var(--space-12);
+    width: 1.2px;
+
+    position: absolute;
+    top: 0;
+    z-index: -1;
+
+    background-color: var(--color-primary-700);
+
+}
+
+.roadmapCardInner {
     background-color: var(--surface-indigo);
 
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -13,14 +61,15 @@
 
     transition: var(--transition-card);
 
+
 }
 
-.roadmapCard:hover {
+.roadmapCardInner:hover {
     border-color: var(--color-primary-200);
     box-shadow: var(--shadow-sm);
 }
 
-.roadmapCard .topArea {
+.roadmapCardInner .topArea {
     /* background-color: antiquewhite; */
 
     display: flex;
@@ -29,7 +78,7 @@
     gap: var(--space-4);
 }
 
-.roadmapCard .topArea span {
+.roadmapCardInner .topArea span {
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-regular);
 
@@ -41,29 +90,29 @@
 
 }
 
-.roadmapCard:hover span {
+.roadmapCardInner:hover span {
     color: var(--color-primary-700);
 }
 
-.roadmapCard .topArea h3 {
+.roadmapCardInner .topArea h3 {
     font-size: var(--font-size-xl);
     font-weight: var(--font-weight-regular);
     letter-spacing: var(--letter-spacing-wide);
 
 }
 
-.roadmapCard .bottomArea {
+.roadmapCardInner .bottomArea {
     /* background-color: antiquewhite; */
 }
 
-.roadmapCard .bottomArea ul{
+.roadmapCardInner .bottomArea ul{
     /* background-color: palegreen; */
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
 }
 
-.roadmapCard .bottomArea ul li{
+.roadmapCardInner .bottomArea ul li{
     /* background-color: paleturquoise; */
     display: flex;
     align-items: center;

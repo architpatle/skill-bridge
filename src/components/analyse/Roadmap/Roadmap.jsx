@@ -17,7 +17,7 @@ const roadmapData = [
         id: 2,
         icon: RiServerLine,
         moduleName: "Backend",
-        skills: ["NodeJs", "ExpressJs", "Python"]
+        skills: ["NodeJs", "ExpressJs", "Python", "Springboot"]
     },
     {
         id: 3,
@@ -25,6 +25,25 @@ const roadmapData = [
         moduleName: "Database",
         skills: ["SQL", "MongoDB", "Supabase"]
     },
+    {
+        id: 4,
+        icon: RiDatabase2Line,
+        moduleName: "AI",
+        skills: ["Context Engineering", "RAG", "MCP", "Tokenization"]
+    },
+    {
+        id: 4,
+        icon: RiDatabase2Line,
+        moduleName: "AI",
+        skills: ["Context Engineering", "RAG", "MCP", "Tokenization"]
+    },
+    {
+        id: 4,
+        icon: RiDatabase2Line,
+        moduleName: "AI",
+        skills: ["Context Engineering", "RAG", "MCP", "Tokenization"]
+    },
+
 ]
 
 const Roadmap = () => {
@@ -42,7 +61,6 @@ const Roadmap = () => {
 
                 <div className={`${styles.roadmapWrapper}`}>
                     <div className={`${styles.connectingLine}`}>
-                        ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
                     </div>
                     <div className={`${styles.roadmapCardsWrapper}`}>
 
@@ -52,6 +70,7 @@ const Roadmap = () => {
                     </div>
 
                 </div>
+
 
 
             </div>

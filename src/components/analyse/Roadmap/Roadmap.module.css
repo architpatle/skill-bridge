@@ -17,23 +17,53 @@
     margin-top: var(--space-4);
 }
 
+.roadmapWrapperOuter {
+    padding: var(--space-4) 0;
+
+}
+
 .roadmapWrapper {
     /* background-color: pink; */
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--space-6);
+    /* gap: var(--space-6); */
+
+
 }
 
-.roadmapWrapper .connectingLine{
-    /* background-color: antiquewhite; */
+.roadmapWrapper::-webkit-scrollbar {
+    display: none;
 }
 
-.roadmapWrapper .roadmapCardsWrapper{
+.roadmapWrapper .connectingLine {
+    /* background-color: var(--color-primary-900); */
+    border: 1.2px dashed var(--color-primary-950);
+
+    width: 100%;
+    /* height: px; */
+}
+
+.roadmapWrapper .roadmapCardsWrapper {
     /* background-color: aquamarine; */
 
     display: flex;
     align-items: start;
-    justify-content: center;
+    justify-content: flex-start;
     gap: var(--space-6);
+    flex-wrap: nowrap;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
+
+    scrollbar-width: none;
+
+    margin-top: -14px;
+
+}
+
+.roadmapCardsWrapper::-webkit-scrollbar {
+    display: none;
+
 }
