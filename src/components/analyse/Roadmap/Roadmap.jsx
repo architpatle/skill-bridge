@@ -1,4 +1,4 @@
-import React from 'react'
+import { useRef } from 'react'
 import styles from './Roadmap.module.css';
 
 import Eyebrow from '../../ui/Eyebrow/Eyebrow';
@@ -47,6 +47,34 @@ const roadmapData = [
 ]
 
 const Roadmap = () => {
+    const roadmapRef = useRef(null);
+
+    const isDragging = useRef(false);
+    const startX = useRef(0);
+    const scrollLeft = useRef(0);
+
+    const handlePointerDown = (e) => {
+        if (!roadmapRef.current) return;
+
+        isDragging.current = true;
+
+        startX.current = e.clientX;
+
+        scrollLeft.current = roadmapRef.current.scrollLeft;
+    };
+
+    const handlePointerMove = (e) => {
+        if (!isDragging.current || !roadmapRef.current) return;
+
+        const distance = e.clientX - startX.current;
+
+        roadmapRef.current.scrollLeft = scrollLeft.current - distance;
+    };
+
+    const handlePointerUp = () => {
+        isDragging.current = false;
+    };
+
     return (
         <section className={`${styles.roadmap} section-sm `}>
             <div className={`${styles.contentWrapper} container `}>
@@ -62,7 +90,13 @@ const Roadmap = () => {
                 <div className={`${styles.roadmapWrapper}`}>
                     <div className={`${styles.connectingLine}`}>
                     </div>
-                    <div className={`${styles.roadmapCardsWrapper}`}>
+                    <div ref={roadmapRef}
+                        onPointerDown={handlePointerDown}
+                        onPointerMove={handlePointerMove}
+                        onPointerUp={handlePointerUp}
+                        onPointerLeave={handlePointerUp}
+                        onPointerCancel={handlePointerUp}
+                        className={`${styles.roadmapCardsWrapper}`}>
 
                         {roadmapData.map((data) => (
                             <RoadmapCard key={data.id} icon={data.icon} number={data.id} moduleName={data.moduleName} skills={data.skills} />
