@@ -41,14 +41,13 @@
     border: 1.2px dashed var(--color-primary-950);
 
     width: 100%;
-    /* height: px; */
 }
 
 .roadmapWrapper .roadmapCardsWrapper {
     /* background-color: aquamarine; */
 
     display: flex;
-    align-items: start;
+    align-items: stretch;
     justify-content: flex-start;
     gap: var(--space-6);
     flex-wrap: nowrap;

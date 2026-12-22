@@ -61,7 +61,7 @@
 
     transition: var(--transition-card);
 
-
+    height: 100%;
 }
 
 .roadmapCardInner:hover {
