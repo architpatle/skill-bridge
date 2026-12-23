@@ -1,0 +1,102 @@
+.pageWrapper {
+    background: #1e1b4b34;
+    backdrop-filter: blur(2.4px);
+
+    position: fixed;
+    inset: 0;
+
+    z-index: var(--z-index-modal);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.registerWrapper {
+    background-color: var(--surface-page);
+    display: flex;
+
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    
+}
+
+.signupWrapper {
+    /* background-color: aquamarine; */
+    padding: var(--space-8);
+}
+
+.loginWrapper {
+    /* background-color: pink; */
+    padding: var(--space-8);
+
+}
+
+.registerWrapper .close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    cursor: pointer;
+}
+
+.topWrapper{
+    margin-bottom: var(--space-8);
+}
+
+.topWrapper .headingExtra{
+    font-size: var(--font-size-2xl);
+}
+
+.formWrapper {
+    /* background-color: yellow; */
+}
+
+.formWrapper form {
+    /* background-color: pink; */
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+
+    min-width: 0;
+}
+
+.formWrapper form input {
+    outline: none;
+    border: var(--border-width-thin) solid var(--color-primary-200);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+
+    transition: var(--transition-input);
+}
+
+.formWrapper form input:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 3px;
+}
+
+.formWrapper form>*::placeholder {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    letter-spacing: var(--letter-spacing-wide);
+    color: var(--color-text-muted);
+}
+
+.formWrapper form>*:focus::placeholder {
+    color: var(--color-text-light);
+}
+
+.bottomWrapper{
+    margin-top: var(--space-8);
+
+}
+
+.bottomWrapper p{
+    display: inline-block;
+}
+
+.bottomWrapper a{
+    color: var(--color-primary-500);
+
+}
