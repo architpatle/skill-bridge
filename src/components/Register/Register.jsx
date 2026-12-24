@@ -5,7 +5,7 @@ import Button from '../ui/Button/Button';
 
 import { RiCloseFill } from "react-icons/ri";
 
-const Login = () => {
+const Login = ({ handleClick }) => {
     return (<div className={`${styles.loginWrapper}`}>
         <div className={`${styles.topWrapper}`}>
             <h3 className={`${styles.headingExtra} cardHeading`}>Welcome Once Again!</h3>
@@ -20,13 +20,13 @@ const Login = () => {
         </div>
         <div className={`${styles.bottomWrapper}`}>
             <p>New to <span>SkillBridge</span>?</p>
-            <a href=""> Signup</a>
+            <a onClick={() => handleClick("Signup")}> Signup</a>
         </div>
     </div>
     )
 }
 
-const Signup = () => {
+const Signup = ({ handleClick }) => {
 
     return (
         <div className={`${styles.signupWrapper}`}>
@@ -45,7 +45,7 @@ const Signup = () => {
             </div>
             <div className={`${styles.bottomWrapper}`}>
                 <p>Already have an account?</p>
-                <a href=""> Login</a>
+                <a onClick={() => handleClick("Login")}> Login</a>
             </div>
         </div>
     )
@@ -80,8 +80,8 @@ const Register = ({ registerOpen, setRegisterOpen }) => {
 
                 <div className={`${styles.registerWrapper}`}>
 
-                    {tab == "Login" && <Login /> }
-                    {tab == "Signup" && <Signup /> }
+                    {tab == "Login" && <Login handleClick={handleClick} />}
+                    {tab == "Signup" && <Signup handleClick={handleClick} />}
 
                     <div onClick={() => { setRegisterOpen(false) }} className={`${styles.close}`}>
                         <RiCloseFill size={24} />
