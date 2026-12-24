@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { RiCloseFill } from "react-icons/ri";
 import Button from '../../ui/Button/Button';
 
-const MobileMenu = ({ menuOpen, setMenuOpen }) => {
+const MobileMenu = ({ menuOpen, setMenuOpen,  registerOpen, setRegisterOpen }) => {
     return (
         <menu className={`${styles.MobileMenu} ${menuOpen ? styles.open : ' '} `}>
 
@@ -33,7 +33,7 @@ const MobileMenu = ({ menuOpen, setMenuOpen }) => {
                 </div>
 
                 {/* Login Button */}
-                <div className={`${styles.loginBtnWrapper} `} >
+                <div onClick={() => { setRegisterOpen(true) }} className={`${styles.loginBtnWrapper} `} >
                     <Button value="Login" />
                 </div>
 

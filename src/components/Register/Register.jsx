@@ -1,59 +1,94 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 import styles from './Register.module.css';
 import Button from '../ui/Button/Button';
 
 import { RiCloseFill } from "react-icons/ri";
 
-const Register = () => {
+const Login = () => {
+    return (<div className={`${styles.loginWrapper}`}>
+        <div className={`${styles.topWrapper}`}>
+            <h3 className={`${styles.headingExtra} cardHeading`}>Welcome Once Again!</h3>
+            <p>It's great to see you back.</p>
+        </div>
+        <div className={`${styles.formWrapper}`}>
+            <form>
+                <input type="email" name="email" placeholder='Enter your email' required />
+                <input type="password" name="password" placeholder='Enter your password' required />
+                <Button value="Login" />
+            </form>
+        </div>
+        <div className={`${styles.bottomWrapper}`}>
+            <p>New to <span>SkillBridge</span>?</p>
+            <a href=""> Signup</a>
+        </div>
+    </div>
+    )
+}
+
+const Signup = () => {
+
     return (
-        <div className={`${styles.pageWrapper}`}>
-            <div className={`${styles.registerWrapper}`}>
+        <div className={`${styles.signupWrapper}`}>
+            <div className={`${styles.topWrapper}`}>
+                <h3 className={`${styles.headingExtra} cardHeading`}>New to <span>SkillBridge</span>?</h3>
+                <p>Register now to unlock the SkillBridge features.</p>
+            </div>
+            <div className={`${styles.formWrapper}`}>
+                <form>
+                    <input type="text" name="fullName" placeholder='Enter Your Full Name' required />
+                    <input type="email" name="email" placeholder='Enter your email' required />
+                    <input type="password" name="password" placeholder='Set your password' required />
+                    <Button value="Signup" />
 
-                <div className={`${styles.loginWrapper}`}>
-                    <div className={`${styles.topWrapper}`}>
-                        <h3 className={`${styles.headingExtra} cardHeading`}>Welcome Once Again!</h3>
-                        <p>It's great to see you back.</p>
+                </form>
+            </div>
+            <div className={`${styles.bottomWrapper}`}>
+                <p>Already have an account?</p>
+                <a href=""> Login</a>
+            </div>
+        </div>
+    )
+}
+
+const Register = ({ registerOpen, setRegisterOpen }) => {
+    const [tab, setTab] = useState("Login");
+
+    const handleClick = (tabActive) => {
+        setTab(tabActive);
+    }
+
+    return (
+        <div className={`${styles.pageWrapper} ${registerOpen ? styles.open : ' '}  `}>
+            <div className={`${styles.modalWrapper}`}>
+
+                <div className={`${styles.tabsWrapper}`}>
+
+                    <div className={`${styles.tabs} ${tab === "Login" ? styles.tabActive : ' '}`}
+                        onClick={() => handleClick("Login")}
+                    >
+                        <span>Login</span>
                     </div>
-                    <div className={`${styles.formWrapper}`}>
-                        <form>
-                            <input type="email" name="email" placeholder='Enter your email' required />
-                            <input type="password" name="password" placeholder='Enter your password' required />
-                            <Button value="Login" />
-                        </form>
+
+                    <div className={`${styles.tabs} ${tab === "Signup" ? styles.tabActive : ' '}`}
+                        onClick={() => handleClick("Signup")}
+                    >
+                        <span>Signup</span>
                     </div>
-                    <div className={`${styles.bottomWrapper}`}>
-                        <p>New to <span>SkillBridge</span>?</p>
-                        <a href=""> Signup</a>
-                    </div>
+
                 </div>
 
+                <div className={`${styles.registerWrapper}`}>
 
+                    {tab == "Login" && <Login /> }
+                    {tab == "Signup" && <Signup /> }
 
-                <div className={`${styles.signupWrapper}`}>
-                    <div className={`${styles.topWrapper}`}>
-                        <h3 className={`${styles.headingExtra} cardHeading`}>New to <span>SkillBridge</span>?</h3>
-                        <p>Register now to unlock the SkillBridge features.</p>
+                    <div onClick={() => { setRegisterOpen(false) }} className={`${styles.close}`}>
+                        <RiCloseFill size={24} />
                     </div>
-                    <div className={`${styles.formWrapper}`}>
-                        <form>
-                            <input type="text" name="fullName" placeholder='Enter Your Full Name' required />
-                            <input type="email" name="email" placeholder='Enter your email' required />
-                            <input type="password" name="password" placeholder='Set your password' required />
-                            <Button value="Signup" />
-
-                        </form>
-                    </div>
-                    <div className={`${styles.bottomWrapper}`}>
-                        <p>Already have an account?</p>
-                        <a href=""> Login</a>
-                    </div>
-                </div>
-
-                <div className={`${styles.close}`}>
-                    <RiCloseFill size={24} />
                 </div>
             </div>
+
         </div>
     )
 }

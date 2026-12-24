@@ -7,19 +7,63 @@
 
     z-index: var(--z-index-modal);
 
+    display: none;
+
+}
+
+.open {
     display: flex;
     justify-content: center;
     align-items: center;
 }
+
+.tabsWrapper {
+    background: var(--color-gray-50);
+    color: var(--color-text-secondary);
+
+    max-width: fit-content;
+
+    display: flex;
+    align-items: center;
+
+    border: var(--border-width-medium) solid var(--color-primary-100);
+    border-bottom: var(--color-bg-primary);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+
+    overflow: hidden;
+}
+
+.tabs {
+    cursor: pointer;
+    transition: all .1s ease;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.tabActive {
+    background: var(--gradient-ai);
+    color: var(--color-white);
+}
+
+.tabs span {
+    display: inline-block;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-none);
+
+    padding: var(--space-2) var(--space-4);
+}
+
 
 .registerWrapper {
     background-color: var(--surface-page);
     display: flex;
 
     position: relative;
-    border-radius: var(--radius-xl);
     overflow: hidden;
-    
+
+    border: var(--border-width-medium) solid var(--color-primary-100);
+    border-radius: 0 var(--radius-xl) var(--radius-xl) var(--radius-xl);
+
 }
 
 .signupWrapper {
@@ -35,16 +79,16 @@
 
 .registerWrapper .close {
     position: absolute;
-    top: var(--space-4);
-    right: var(--space-4);
+    top: var(--space-2);
+    right: var(--space-2);
     cursor: pointer;
 }
 
-.topWrapper{
+.topWrapper {
     margin-bottom: var(--space-8);
 }
 
-.topWrapper .headingExtra{
+.topWrapper .headingExtra {
     font-size: var(--font-size-2xl);
 }
 
@@ -87,16 +131,35 @@
     color: var(--color-text-light);
 }
 
-.bottomWrapper{
+.bottomWrapper {
     margin-top: var(--space-8);
 
 }
 
-.bottomWrapper p{
+.bottomWrapper p {
     display: inline-block;
 }
 
-.bottomWrapper a{
+.bottomWrapper a {
     color: var(--color-primary-500);
+}
 
+@media (max-width:480px) {
+    .modalWrapper {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+
+    .signupWrapper {
+        padding: var(--space-4);
+    }
+
+    .loginWrapper {
+        padding: var(--space-4);
+
+    }
+
+    .topWrapper .headingExtra {
+        font-size: var(--font-size-xl);
+    }
 }

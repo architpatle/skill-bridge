@@ -4,9 +4,12 @@ import { Link } from 'react-router-dom';
 import { RiMenu2Fill } from "react-icons/ri";
 import MobileMenu from '../MobileMenu/MobileMenu';
 import Button from '../../ui/Button/Button';
+import Register from '../../Register/Register';
 
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
+
   return (
     <>
       <nav className={`${styles.navbar}`}>
@@ -39,7 +42,10 @@ const Navbar = () => {
           {/* Login Button */}
           <div className={`${styles.loginBtnWrapper} `}>
             {/* <button className='btn-primary' >Login</button> */}
-            <Button value="Login" />
+
+            <span onClick={() => { setRegisterOpen(true) }}>
+              <Button value="Login" />
+            </span>
           </div>
 
           {/* Hamburger */}
@@ -52,7 +58,10 @@ const Navbar = () => {
       </nav>
 
       {/* Mobile Menu */}
-      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} registerOpen={registerOpen} setRegisterOpen={setRegisterOpen} />
+
+      {/* Register Modal */}
+      <Register registerOpen={registerOpen} setRegisterOpen={setRegisterOpen} />
     </>
   )
 }

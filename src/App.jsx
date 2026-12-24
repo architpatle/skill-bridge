@@ -7,7 +7,6 @@ import Analyse from './pages/Analyse';
 import Contact from './pages/Contact';
 import Footer from './components/navigation/Footer/Footer';
 import ScrollToTop from './components/navigation/ScrollToTop/ScrollToTop';
-import Register from './components/Register/Register';
 
 const App = () => {
   return (
@@ -23,7 +22,6 @@ const App = () => {
         </Routes>
         <Footer />
 
-        <Register />
       </Router>
 
     </>
