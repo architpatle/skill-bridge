@@ -64,13 +64,13 @@ const Footer = () => {
 
                             <ul className={`${styles.quickLinks} `}>
                                 <li>
-                                    <Link className={`${styles.quickLinksItem} `} to="/">Disclaimer</Link>
+                                    <Link className={`${styles.quickLinksItem} `} to="/disclaimer">Disclaimer</Link>
                                 </li>
                                 <li>
-                                    <Link className={`${styles.quickLinksItem} `} to="/">Privacy</Link>
+                                    <Link className={`${styles.quickLinksItem} `} to="/privacy">Privacy</Link>
                                 </li>
                                 <li>
-                                    <Link className={`${styles.quickLinksItem} `} to="/about">Terms</Link>
+                                    <Link className={`${styles.quickLinksItem} `} to="/terms">Terms</Link>
                                 </li>
 
                             </ul>

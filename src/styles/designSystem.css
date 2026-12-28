@@ -926,7 +926,7 @@ ol {
 
 
     /* =========================
-     SURFACES
+    SURFACES
   ========================= */
 
     --surface-page: var(--color-bg-primary);
@@ -941,8 +941,8 @@ ol {
 
 
     /* =========================
-     INTERACTIVE SURFACES
-  ========================= */
+        INTERACTIVE SURFACES
+       ========================= */
 
     --surface-hover: var(--color-gray-50);
     --surface-active: var(--color-primary-50);

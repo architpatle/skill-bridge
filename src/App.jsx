@@ -1,4 +1,3 @@
-import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Navbar from './components/navigation/Navbar/Navbar';
 import Home from './pages/Home';
@@ -7,6 +6,7 @@ import Analyse from './pages/Analyse';
 import Contact from './pages/Contact';
 import Footer from './components/navigation/Footer/Footer';
 import ScrollToTop from './components/navigation/ScrollToTop/ScrollToTop';
+import Legal from './pages/Legal';
 
 const App = () => {
   return (
@@ -19,11 +19,10 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/analyse" element={<Analyse />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/:type" element={<Legal />} />
         </Routes>
         <Footer />
-
       </Router>
-
     </>
   )
 }

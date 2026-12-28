@@ -1,0 +1,29 @@
+.legalSection {
+    /* background-color: pink; */
+}
+
+.contentWrapper {
+    /* display: flex;
+    flex-direction: column; */
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: var(--space-12);
+}
+
+.section p {
+    margin-top: var(--space-4);
+    letter-spacing: var(--letter-spacing-wide);
+    line-height: var(--line-height-normal);
+}
+
+@media (max-width:768px) {
+    .contentWrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 479px) {
+    .section p {
+        font-size: var(--font-size-sm);
+    }
+}
