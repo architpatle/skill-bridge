@@ -13,6 +13,30 @@
     align-items: center;
     padding: 0 var(--space-6);
 
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+    border-radius: var(--radius-xl);
+
+    transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        padding 0.4s ease,
+        margin 0.4s ease,
+        border-radius 0.4s ease;
+}
+
+.scrolled {
+    background: var(--glass-bg-light);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-primary-md);
+    padding: var(--space-2) var(--space-4);
+    margin: 0 var(--space-6);
+    border-radius: var(--radius-xl);
+
 }
 
 .logo {
@@ -27,13 +51,27 @@
 }
 
 .navLinks {
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+    border-radius: var(--radius-xl);
+
+    transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        padding 0.4s ease;
+}
+
+.navLinksNoScroll {
     background: var(--glass-bg-light);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
+
+    border-color: var(--glass-border);
     box-shadow: var(--shadow-glass);
+
     padding: 0 var(--space-8);
-    border-radius: var(--radius-xl);
 }
 
 .navLinks ul {
@@ -101,8 +139,12 @@
         backdrop-filter: var(--glass-blur);
         -webkit-backdrop-filter: var(--glass-blur);
         border: 1px solid var(--glass-border);
-        box-shadow: var(--shadow-glass);
+        box-shadow: var(--shadow-primary-md);
         border-radius: var(--radius-xl);
+    }
+
+    .scrolled {
+        margin: 0;
     }
 
     .navLinks,
