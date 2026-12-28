@@ -8,8 +8,8 @@ import { RiCloseFill } from "react-icons/ri";
 const Login = ({ handleClick }) => {
     return (<div className={`${styles.loginWrapper}`}>
         <div className={`${styles.topWrapper}`}>
-            <h3 className={`${styles.headingExtra} cardHeading`}>Welcome Once Again!</h3>
-            <p>It's great to see you back.</p>
+            <h3 className={`${styles.headingExtra} cardHeading`}>Welcome Back!</h3>
+            <p>Continue your journey towards career readiness.</p>
         </div>
         <div className={`${styles.formWrapper}`}>
             <form>
@@ -19,8 +19,8 @@ const Login = ({ handleClick }) => {
             </form>
         </div>
         <div className={`${styles.bottomWrapper}`}>
-            <p>New to <span>SkillBridge</span>?</p>
-            <a onClick={() => handleClick("Signup")}> Signup</a>
+            <p>New to SkillBridge?</p>
+            <a onClick={() => handleClick("Signup")}> Create an account</a>
         </div>
     </div>
     )
@@ -31,15 +31,15 @@ const Signup = ({ handleClick }) => {
     return (
         <div className={`${styles.signupWrapper}`}>
             <div className={`${styles.topWrapper}`}>
-                <h3 className={`${styles.headingExtra} cardHeading`}>New to <span>SkillBridge</span>?</h3>
-                <p>Register now to unlock the SkillBridge features.</p>
+                <h3 className={`${styles.headingExtra} cardHeading`}>Start Your Journey!</h3>
+                <p>Your journey to career readiness starts here.</p>
             </div>
             <div className={`${styles.formWrapper}`}>
                 <form>
-                    <input type="text" name="fullName" placeholder='Enter Your Full Name' required />
+                    <input type="text" name="fullName" placeholder='Enter your full name' required />
                     <input type="email" name="email" placeholder='Enter your email' required />
                     <input type="password" name="password" placeholder='Set your password' required />
-                    <Button value="Signup" />
+                    <Button value="Create Account" />
 
                 </form>
             </div>

@@ -64,16 +64,20 @@
     border: var(--border-width-medium) solid var(--color-primary-100);
     border-radius: 0 var(--radius-xl) var(--radius-xl) var(--radius-xl);
 
+    width: 440px;
+    /* height: 442px; */
 }
 
 .signupWrapper {
     /* background-color: aquamarine; */
     padding: var(--space-8);
+    width: 100%;
 }
 
 .loginWrapper {
     /* background-color: pink; */
     padding: var(--space-8);
+    width: 100%;
 
 }
 
@@ -142,12 +146,17 @@
 
 .bottomWrapper a {
     color: var(--color-primary-500);
+    cursor: pointer;
 }
 
 @media (max-width:480px) {
     .modalWrapper {
         max-width: 90%;
         margin: 0 auto;
+    }
+
+    .registerWrapper{
+        width: auto;
     }
 
     .signupWrapper {
