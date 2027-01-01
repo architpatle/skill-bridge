@@ -77,4 +77,78 @@ const registerUser = async (req, res) => {
     }
 };
 
-export default registerUser;
+const loginUser = async (req, res) => {
+    try {
+        // Accessing the fields from req.body
+        const { email, password } = req.body;
+
+        // 1. Validating user (email & password)
+        if (!email?.trim() || !password) {
+            return res.status(400).json({
+                message: "All fields are required."
+            });
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters long."
+            });
+        }
+
+        // Normalizing the email
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // 2.  Finding the user in Database
+        const user = await userModel.findOne({ email: normalizedEmail });
+
+        if (!user) {
+            return res.status(404).json({
+                message: "Invalid email or password."
+            });
+        }
+
+        // 3. Comparing passwords
+        const isPasswordValid = await bcrypt.compare(password, user.password);
+
+        if (!isPasswordValid) {
+            return res.status(401).json({
+                message: "Invalid email or password."
+            });
+        }
+
+        // 4. Generating JWT
+        const token = jwt.sign(
+            { id: user._id },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
+
+        // 5. Sending token via cookie
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000
+        });
+
+        // 6. Sending final response
+        res.status(200).json({
+            message: "User Logged in successfully",
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email
+            }
+        });
+
+
+    } catch (error) {
+        console.error("Login error:", error);
+
+        res.status(500).json({
+            message: "Internal server error."
+        });
+    }
+}
+
+export { registerUser, loginUser };
