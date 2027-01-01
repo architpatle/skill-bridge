@@ -1,0 +1,80 @@
+import userModel from "../models/user.model.js";
+import jwt from "jsonwebtoken"
+import bcrypt from "bcryptjs"
+
+const registerUser = async (req, res) => {
+    try {
+        // Accessing the fields from req.body
+        const { fullName, email, password } = req.body;
+
+        // 1. Validating user
+        if (!fullName?.trim() || !email?.trim() || !password) {
+            return res.status(400).json({
+                message: "All fields are required."
+            });
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: "Password must be at least 8 characters long."
+            });
+        }
+
+        // Normalizing the email
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // 2. Checking if user already exists
+        const userAlreadyExists = await userModel.findOne({ email: normalizedEmail });
+
+        if (userAlreadyExists) {
+            return res.status(409).json({
+                message: "User already exists."
+            });
+        }
+
+        // 3. Hashing the password
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        // 4. Creating new user
+        const user = await userModel.create({
+            fullName: fullName.trim(),
+            email: normalizedEmail,
+            password: hashedPassword
+        });
+
+        // 5. Generating JWT
+        const token = jwt.sign(
+            { id: user._id },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
+
+        // 6. Sending token via cookie
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000
+        });
+
+        // 7. Sending final response
+        res.status(201).json({
+            message: "User registered successfully",
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email
+
+            }
+        });
+
+    } catch (error) {
+        console.error("Registration error:", error);
+
+        res.status(500).json({
+            message: "Internal server error."
+        });
+    }
+};
+
+export default registerUser;
