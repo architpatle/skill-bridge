@@ -1,4 +1,5 @@
 import express from 'express';
+import authRouter from './routes/auth.route.js';
 
 const app = express();
 
@@ -12,5 +13,8 @@ app.get('/', (req, res) => {
         message: "Skillbridge API running"
     });
 });
+
+// Routes
+app.use("/api/auth", authRouter);
 
 export default app;
