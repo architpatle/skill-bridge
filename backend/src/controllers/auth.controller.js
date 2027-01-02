@@ -218,7 +218,7 @@ const updateUserProfile = async (req, res) => {
         // 1. Getting user ID from req.user
         const userId = req.user;
 
-        // 2. Extract updated fields from req.body
+        // 2. Extracting updated fields from req.body
         const { fullName, email, password } = req.body;
 
         if (fullName === undefined && email === undefined && password === undefined) {
@@ -227,7 +227,7 @@ const updateUserProfile = async (req, res) => {
             });
         }
 
-        // 3. Find the user in MongoDB
+        // 3. Finding the user in MongoDB
         const user = await userModel.findById(userId);
 
         if (!user) {
@@ -236,7 +236,7 @@ const updateUserProfile = async (req, res) => {
             });
         }
 
-        // 4. Update user details
+        // 4. Updating user details
         if (fullName !== undefined) {
             // validating
             if (!fullName?.trim()) {
@@ -291,7 +291,7 @@ const updateUserProfile = async (req, res) => {
             user.password = hashedPassword;
         }
 
-        // 5. Return updated profile
+        // 5. Returning updated profile
         await user.save();
 
         res.status(200).json({
@@ -312,4 +312,44 @@ const updateUserProfile = async (req, res) => {
     }
 }
 
-export { registerUser, loginUser, getUserProfile, logoutUser, updateUserProfile };
+// To delete the user
+const deleteUserAccount = async (req, res) => {
+    try {
+        // 1. Getting user ID from req.user
+        const userId = req.user;
+
+        // 2. Finding the user in MongoDB
+        const user = await userModel.findById(userId);
+
+        // 3. Checking if user exists
+        if (!user) {
+            return res.status(404).json({
+                message: "User does not exist"
+            });
+        }
+
+        // 4. Delete user account
+        await user.deleteOne();
+
+        // 5. Clear authentication cookie
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax"
+        });
+
+        // 6. Return success response
+        res.status(200).json({
+            message: "User deleted successfully."
+        });
+
+    } catch (error) {
+        console.error("Error in deleting the user:", error);
+
+        return res.status(500).json({
+            message: "Unable to delete the user"
+        });
+    }
+};
+
+export { registerUser, loginUser, getUserProfile, logoutUser, updateUserProfile, deleteUserAccount };
