@@ -189,4 +189,27 @@ const getUserProfile = async (req, res) => {
     }
 }
 
-export { registerUser, loginUser, getUserProfile };
+const logoutUser = async (req, res) => {
+    try {
+        // 1. Clear the authentication cookie
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax"
+        });
+
+        // 2. Send successful logout response
+        res.status(200).json({
+            message: "User logged out successfully."
+        });
+
+    } catch (error) {
+        console.error("Error in logging out user:", error);
+
+        return res.status(500).json({
+            message: "Unable to logout the user."
+        });
+    }
+}
+
+export { registerUser, loginUser, getUserProfile, logoutUser };

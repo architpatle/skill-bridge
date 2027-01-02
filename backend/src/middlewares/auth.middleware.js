@@ -23,7 +23,7 @@ const authMiddleware = async (req, res, next) => {
 
         // 6. Calling the next()
         next();
-        
+            
     } catch (error) {
         console.error("Authentication error:", error);
 
