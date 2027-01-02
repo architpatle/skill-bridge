@@ -1,5 +1,5 @@
 import express from 'express';
-import { registerUser, loginUser, getUserProfile, logoutUser } from "../controllers/auth.controller.js";
+import { registerUser, loginUser, getUserProfile, logoutUser, updateUserProfile } from "../controllers/auth.controller.js";
 import { authMiddleware } from '../middlewares/auth.middleware.js';
 
 const authRouter = express.Router();
@@ -14,7 +14,10 @@ authRouter.post("/login", loginUser);
 authRouter.get("/profile", authMiddleware, getUserProfile);
 
 // User logout
-authRouter.post("/logout", logoutUser)
+authRouter.post("/logout", logoutUser);
+
+// Update user profile
+authRouter.patch("/profile", authMiddleware, updateUserProfile);
 
 
 export default authRouter;

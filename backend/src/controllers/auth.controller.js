@@ -66,7 +66,6 @@ const registerUser = async (req, res) => {
                 id: user._id,
                 fullName: user.fullName,
                 email: user.email
-
             }
         });
 
@@ -189,16 +188,17 @@ const getUserProfile = async (req, res) => {
     }
 }
 
+// To logout the user
 const logoutUser = async (req, res) => {
     try {
-        // 1. Clear the authentication cookie
+        // 1. Clearing the authentication cookie
         res.clearCookie("token", {
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax"
         });
 
-        // 2. Send successful logout response
+        // 2. Sending successful logout response
         res.status(200).json({
             message: "User logged out successfully."
         });
@@ -212,4 +212,104 @@ const logoutUser = async (req, res) => {
     }
 }
 
-export { registerUser, loginUser, getUserProfile, logoutUser };
+// To update the user profile
+const updateUserProfile = async (req, res) => {
+    try {
+        // 1. Getting user ID from req.user
+        const userId = req.user;
+
+        // 2. Extract updated fields from req.body
+        const { fullName, email, password } = req.body;
+
+        if (fullName === undefined && email === undefined && password === undefined) {
+            return res.status(400).json({
+                message: "Please provide at least one field to update."
+            });
+        }
+
+        // 3. Find the user in MongoDB
+        const user = await userModel.findById(userId);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User does not exist."
+            });
+        }
+
+        // 4. Update user details
+        if (fullName !== undefined) {
+            // validating
+            if (!fullName?.trim()) {
+                return res.status(400).json({
+                    message: "FullName was empty."
+                });
+            }
+
+            //updating
+            user.fullName = fullName.trim();
+        }
+
+        if (email !== undefined) {
+            // validating
+            if (!email?.trim()) {
+                return res.status(400).json({
+                    message: "Email was empty."
+                });
+            }
+
+            // normalizing
+            const normalizedEmail = email.trim().toLowerCase();
+
+            // checking if email already exist
+            const emailAlreadyExists = await userModel.findOne({
+                email: normalizedEmail,
+                _id: { $ne: userId }
+            });
+
+            if (emailAlreadyExists) {
+                return res.status(409).json({
+                    message: "Email is already registered."
+                });
+            }
+
+            // updating
+            user.email = normalizedEmail;
+        }
+
+        if (password !== undefined) {
+            // validating
+            if (password.length < 8) {
+                return res.status(400).json({
+                    message: "Password must be at least 8 characters long."
+                });
+            }
+
+            // hashing
+            const hashedPassword = await bcrypt.hash(password, 10);
+
+            // updating
+            user.password = hashedPassword;
+        }
+
+        // 5. Return updated profile
+        await user.save();
+
+        res.status(200).json({
+            message: "User updated successfully.",
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email
+            }
+        });
+
+    } catch (error) {
+        console.error("Error in updating user profile:", error);
+
+        return res.status(500).json({
+            message: "Unable to update user profile."
+        });
+    }
+}
+
+export { registerUser, loginUser, getUserProfile, logoutUser, updateUserProfile };
