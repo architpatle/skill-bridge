@@ -1,12 +1,16 @@
 import express from 'express';
-import { registerUser, loginUser } from "../controllers/auth.controller.js";
+import { registerUser, loginUser, getUserProfile } from "../controllers/auth.controller.js";
+import { authMiddleware } from '../middlewares/auth.middleware.js';
 
 const authRouter = express.Router();
 
 // User registration
 authRouter.post("/register", registerUser);
 
-// User Login
-authRouter.post("/login", loginUser)
+// User login
+authRouter.post("/login", loginUser);
+
+// Get user profile
+authRouter.get("/profile", authMiddleware, getUserProfile);
 
 export default authRouter;
